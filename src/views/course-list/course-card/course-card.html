@@ -1,0 +1,37 @@
+<div class="course-item">
+  <mat-card class="example-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{ course.id }}. {{ course.title }}</mat-card-title>
+    </mat-card-header>
+    <div class="image-container">
+      <img mat-card-image [src]="course.url" alt="{{ course.title }}" />
+      @if(course.soldOut){
+      <div class="overlay">SOLD OUT</div>
+      }
+    </div>
+    <mat-card-content>
+      <p>{{ course.description }}</p>
+      <p>{{ course.price | currency:'USD' }}/=</p>
+      @if(course.price < specialOfferCondition){
+      <div class="special-offer">Special Offer</div>
+      }
+      <p>Start date: {{ course.creationDate | date:"longDate" }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button
+        [disabled]="course.soldOut"
+        (click)="onCourseBooked()"
+        mat-button
+        color="primary"
+      >
+        Enroll Now
+      </button>
+      <button (click)="viewDetails(course)" mat-button color="accent">
+        Share
+      </button>
+      <button (click)="onAddWishList()" aria-label=" heart icon">
+        <mat-icon style="color: rgb(77, 0, 128)">favorite</mat-icon>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
