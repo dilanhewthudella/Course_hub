@@ -1,6 +1,6 @@
-import { CourseListModel } from '../models/cours-list-model.model';
+import { CourseModel } from '../models/cours-list-model.model';
 
-export const COURSE_LIST_MOCK: CourseListModel[] = [
+export const COURSE_LIST_MOCK: CourseModel[] = [
   {
     id: 1,
     title: 'Intro to Angular',

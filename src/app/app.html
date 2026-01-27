@@ -1,10 +1,14 @@
 <div class="coursehub-container">
+  @if (router.url !== '/login' && router.url !== '/register') {
   <header class="coursehub-header">
     <h1>🎓 COURSEHUB</h1>
     <p class="tagline">Discover. Learn. Grow.</p>
+
+    <button (click)="logout()">Logout</button>
   </header>
+  }
 
   <section class="coursehub-content">
-    <app-course-list></app-course-list>
+    <router-outlet></router-outlet>
   </section>
 </div>
