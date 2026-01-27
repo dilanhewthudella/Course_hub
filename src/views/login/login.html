@@ -1,0 +1,37 @@
+<div class="col-md-4 offset-md-4 col-sm-6 offset-sm-3">
+  <div class="card auth">
+    <div class="card-body auth-card">
+      <div class="auth-avatar">
+        <img
+          src="https://pluspng.com/img-png/user-png-icon-account-avatar-human-male-man-men-people-person-download-svg-download-png-edit-icon-512.png"
+          alt="user"
+          class="user-image"
+        />
+      </div>
+      <form (ngSubmit)="login()">
+        <input
+          type="email"
+          placeholder="Email"
+          [(ngModel)]="userData.email"
+          name="email"
+          required
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="userData.password"
+          name="password"
+          required
+        />
+
+        <button type="submit">Login</button>
+      </form>
+      <div class="text-center sign-up">
+        Don't have an account ?
+        <a routerLink="/register">Sign Up</a>
+        here.
+      </div>
+    </div>
+  </div>
+</div>

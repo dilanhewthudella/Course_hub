@@ -1,0 +1,9 @@
+<h2>Course Details</h2>
+@if(course ) {
+<div>
+  <p>Course ID: {{ course.id }}</p>
+  <p>Title: {{ course.title }}</p>
+  <p>Description: {{ course.description }}</p>
+  <img [src]="course.url" alt="{{ course.title }}" />
+</div>
+}
